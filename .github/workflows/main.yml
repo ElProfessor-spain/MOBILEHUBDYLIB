@@ -1,0 +1,19 @@
+name: Build dylib
+on:
+  workflow_dispatch:
+  push:
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile
+        run: |
+          xcrun -sdk iphoneos clang -arch arm64 -dynamiclib -fobjc-arc -miphoneos-version-min=13.0 -framework UIKit -framework WebKit -framework Foundation MobileHubGate.m -o MobileHubGate.dylib
+          codesign -f -s - MobileHubGate.dylib
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MobileHubGate
+          path: |
+            MobileHubGate.dylib
+            mobilehub.html
